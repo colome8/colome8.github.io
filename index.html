@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Pablo Colomé | Data Science & Machine Learning</title>
+<meta name="description" content="Machine learning projects by Juan Pablo Colomé, Data Science graduate from ITESO, Guadalajara.">
+<style>
+:root{--bg:#f4f6f3;--ink:#17231d;--mut:#55635b;--line:#cbd4cd;--acc:#0b6b43;--soft:#b9c6bd}
+@media(prefers-color-scheme:dark){:root{--bg:#121a16;--ink:#e8eee9;--mut:#9dada3;--line:#2f3d35;--acc:#5fcf97;--soft:#465a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,header,footer{max-width:900px;margin:auto;padding:0 24px}
+header{padding-top:28px}
+nav{display:flex;justify-content:flex-end}
+button{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.05;letter-spacing:-.03em;margin:48px 0 18px;text-wrap:balance}
+.lead{font-size:1.2rem;max-width:60ch;margin:0 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:56px}
+article{border-top:1px solid var(--line);padding:36px 0;display:grid;grid-template-columns:3fr 2fr;gap:12px 44px}
+h2{font-size:1.55rem;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 12px;max-width:62ch}
+.tech{color:var(--mut);font-size:15px}
+.big{font-size:2.5rem;font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums}
+.cap{color:var(--mut);font-size:15px;margin:4px 0 16px}
+.bar{font-size:15px;margin-bottom:10px}
+.bar i{display:block;height:10px;background:var(--soft);border-radius:2px;margin-top:4px}
+.bar.me i{background:var(--acc)}
+.about{border-top:1px solid var(--line);padding:36px 0 20px}
+footer{padding-bottom:56px;color:var(--mut)}
+html[lang=en] .es,html[lang=es] .en{display:none}
+@media(max-width:680px){article{grid-template-columns:1fr}h1{margin-top:32px}}
+</style>
+</head>
+<body>
+<header>
+<nav><button id="lang" type="button">Español</button></nav>
+<h1>Juan Pablo Colomé</h1>
+<p class="lead"><span class="en">I build machine learning models and turn them into apps people can use. Data Science graduate from ITESO, based in Guadalajara, Mexico, looking for my first role in the field.</span><span class="es">Construyo modelos de machine learning y los convierto en apps que se pueden usar. Egresado de Ingeniería y Ciencia de Datos del ITESO, en Guadalajara, en busca de mi primer puesto en el área.</span></p>
+<div class="links"><a href="mailto:colome8@outlook.com">colome8@outlook.com</a><a href="https://github.com/colome8">GitHub</a></div>
+</header>
+<main>
+<article>
+<div>
+<h2><span class="en">NFL win probability and fourth-down decisions</span><span class="es">Probabilidad de victoria y cuartas oportunidades en la NFL</span></h2>
+<p><span class="en">A calibrated model that estimates each team's chance of winning, trained on about 715,000 plays. Its test log loss is 0.444, close to the 0.442 of nflverse's public model. A calculator uses it to grade real fourth-down calls.</span><span class="es">Un modelo calibrado que estima la probabilidad de ganar de cada equipo, con unas 715,000 jugadas. Su log loss en prueba es de 0.444, cerca del 0.442 del modelo público de nflverse. Una calculadora lo usa para evaluar decisiones reales en cuarta oportunidad.</span></p>
+<p class="tech">LightGBM, SQL, DuckDB, Streamlit</p>
+<a href="https://nfl-win-probability-4th-down.streamlit.app"><span class="en">Open the NFL app</span><span class="es">Abrir la app de la NFL</span></a>
+</div>
+<div><div class="big">58,511</div><p class="cap"><span class="en">fourth-down decisions graded</span><span class="es">decisiones en cuarta oportunidad evaluadas</span></p></div>
+</article>
+<article>
+<div>
+<h2>Guess the Elo</h2>
+<p><span class="en">Estimates a chess player's rating from a single game. It combines LightGBM, a GRU and a transformer, trained on 124,560 Lichess games and tested on players the model had never seen.</span><span class="es">Estima el rating de un ajedrecista con una sola partida. Combina LightGBM, una GRU y un transformer, entrenados con 124,560 partidas de Lichess y probados con jugadores que el modelo nunca había visto.</span></p>
+<p class="tech">PyTorch, LightGBM, MLflow, Streamlit</p>
+<a href="https://github.com/colome8/guess-the-elo"><span class="en">See the Guess the Elo code</span><span class="es">Ver el código de Guess the Elo</span></a>
+</div>
+<div><p class="cap"><span class="en">Average error in rating points (lower is better)</span><span class="es">Error promedio en puntos de rating (menos es mejor)</span></p>
+<div class="bar"><span class="en">Baseline: 439</span><span class="es">Modelo base: 439</span><i style="width:100%"></i></div>
+<div class="bar me"><span class="en">My ensemble: 194.5</span><span class="es">Mi ensamble: 194.5</span><i style="width:44.3%"></i></div></div>
+</article>
+<article>
+<div>
+<h2><span class="en">House price prediction</span><span class="es">Predicción de precios de viviendas</span></h2>
+<p><span class="en">Predicts sale prices from 79 features. I compared 11 models with cross-validation in a leakage-free pipeline, chose a Lasso and XGBoost ensemble, and explained its predictions with SHAP.</span><span class="es">Predice precios de venta con 79 variables. Comparé 11 modelos con validación cruzada en un pipeline sin fuga de datos, elegí un ensamble de Lasso y XGBoost, y expliqué sus predicciones con SHAP.</span></p>
+<p class="tech">scikit-learn, XGBoost, SHAP</p>
+<a href="https://github.com/colome8/house_price_prediction"><span class="en">See the house price code</span><span class="es">Ver el código de viviendas</span></a>
+</div>
+<div><div class="big">R² 0.94</div><p class="cap"><span class="en">with a median error of $8,788 USD</span><span class="es">con un error mediano de $8,788 USD</span></p></div>
+</article>
+<section class="about">
+<h2><span class="en">Tools and background</span><span class="es">Herramientas y formación</span></h2>
+<p>Python, SQL, Pandas, NumPy, scikit-learn, PyTorch, LightGBM, XGBoost, Hugging Face, MLflow, Docker, Git, DuckDB, Streamlit, REST APIs.</p>
+<p><span class="en">Data Science & Data Engineering, ITESO, 2022 to 2026. Native Spanish; English B2 (TOEFL iBT 94/120, 2024).</span><span class="es">Ingeniería y Ciencia de Datos, ITESO, 2022 a 2026. Español nativo; inglés B2 (TOEFL iBT 94/120, 2024).</span></p>
+</section>
+</main>
+<footer><a href="mailto:colome8@outlook.com"><span class="en">Email me</span><span class="es">Escríbeme</span></a></footer>
+<script>
+const h=document.documentElement,b=document.getElementById('lang');
+function set(l){h.lang=l;b.textContent=l==='en'?'Español':'English'}
+b.onclick=()=>set(h.lang==='en'?'es':'en');
+if(location.hash==='#es')set('es');
+</script>
+</body>
+</html>
